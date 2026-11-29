@@ -179,14 +179,14 @@ class mf_theme
 
 		$query_limit = " LIMIT ".esc_sql($data['limit_start']).", ".(esc_sql($posts_per_page) + 1);
 
-		$result = $wpdb->get_results($wpdb->prepare("SELECT * FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s ORDER BY post_date DESC".$query_limit, 'post', 'publish'));
+		$result = $wpdb->get_results($wpdb->prepare("SELECT * FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND post_password = '' ORDER BY post_date DESC".$query_limit, 'post', 'publish'));
 
 		$i = 0;
 
 		foreach($result as $r)
 		{
 			$post_id = $r->ID;
-			$post_title = $r->post_title;
+			$post_title = esc_attr($r->post_title);
 			$post_excerpt = $r->post_excerpt;
 			$post_content = apply_filters('the_content', $r->post_content);
 
