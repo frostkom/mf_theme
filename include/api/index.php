@@ -2,10 +2,7 @@
 
 if(!defined('ABSPATH'))
 {
-	header('Content-Type: application/json');
-
 	$folder = str_replace("/wp-content/themes/mf_theme/include/api", "/", dirname(__FILE__));
-
 	require_once($folder."wp-load.php");
 }
 
@@ -27,4 +24,4 @@ switch($type)
 	break;
 }
 
-echo json_encode($json_output);
+wp_send_json($json_output);

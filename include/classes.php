@@ -2,7 +2,7 @@
 
 class mf_theme
 {
-	var $meta_prefix = 'mf_theme_';
+	public $meta_prefix = 'mf_theme_';
 
 	function __construct(){}
 
@@ -544,9 +544,9 @@ class mf_theme
 
 class widget_theme_menu extends WP_Widget
 {
-	var $obj_theme;
-	var $widget_ops;
-	var $arr_default = array(
+	public $obj_theme;
+	public $widget_ops;
+	public $arr_default = array(
 		'theme_menu_title' => '',
 		'theme_menu_type' => '',
 		'theme_menu_display_mobile_version' => 'no',
